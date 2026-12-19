@@ -1,0 +1,11 @@
+<?php
+namespace App\Database\Migrations;
+use CodeIgniter\Database\Migration;
+class CreateRegistrationSecurityTables extends Migration {
+ public function up(): void {
+  $this->forge->addField(['id'=>['type'=>'INT','constraint'=>11,'unsigned'=>true,'auto_increment'=>true],'username'=>['type'=>'VARCHAR','constraint'=>100],'password_hash'=>['type'=>'VARCHAR','constraint'=>255],'role'=>['type'=>'ENUM','constraint'=>['super_admin','admin'],'default'=>'admin'],'is_active'=>['type'=>'TINYINT','constraint'=>1,'default'=>1],'created_at'=>['type'=>'DATETIME'],'updated_at'=>['type'=>'DATETIME']]); $this->forge->addKey('id',true); $this->forge->addUniqueKey('username'); $this->forge->createTable('portal_admins',true,['ENGINE'=>'InnoDB','CHARSET'=>'utf8mb4','COLLATE'=>'utf8mb4_unicode_ci']);
+  $this->forge->addField(['id'=>['type'=>'BIGINT','unsigned'=>true,'auto_increment'=>true],'user_id'=>['type'=>'INT','constraint'=>11,'unsigned'=>true],'state'=>['type'=>'VARCHAR','constraint'=>40],'reviewed_by'=>['type'=>'INT','constraint'=>11,'unsigned'=>true,'null'=>true],'reviewed_at'=>['type'=>'DATETIME','null'=>true],'created_at'=>['type'=>'DATETIME'],'updated_at'=>['type'=>'DATETIME']]); $this->forge->addKey('id',true); $this->forge->addUniqueKey('user_id'); $this->forge->addKey('state'); $this->forge->createTable('user_registration_states',true,['ENGINE'=>'InnoDB','CHARSET'=>'utf8mb4','COLLATE'=>'utf8mb4_unicode_ci']);
+  $this->forge->addField(['id'=>['type'=>'BIGINT','unsigned'=>true,'auto_increment'=>true],'user_id'=>['type'=>'INT','constraint'=>11,'unsigned'=>true],'otp_hash'=>['type'=>'VARCHAR','constraint'=>255],'expires_at'=>['type'=>'DATETIME'],'attempts'=>['type'=>'TINYINT','unsigned'=>true,'default'=>0],'sent_at'=>['type'=>'DATETIME'],'invalidated_at'=>['type'=>'DATETIME','null'=>true],'created_at'=>['type'=>'DATETIME']]); $this->forge->addKey('id',true); $this->forge->addKey(['user_id','invalidated_at']); $this->forge->addKey('expires_at'); $this->forge->createTable('email_otp_challenges',true,['ENGINE'=>'InnoDB','CHARSET'=>'utf8mb4','COLLATE'=>'utf8mb4_unicode_ci']);
+ }
+ public function down(): void { $this->forge->dropTable('email_otp_challenges',true); $this->forge->dropTable('user_registration_states',true); $this->forge->dropTable('portal_admins',true); }
+}

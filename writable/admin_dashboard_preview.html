@@ -1,0 +1,587 @@
+<!-- DEBUG-VIEW START 2 APPPATH\Views\admin\dashboard.php -->
+<!-- DEBUG-VIEW START 1 APPPATH\Views\layouts\admin.php -->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Atlanta Systems Enterprise Wiki Administration Dashboard.">
+    <title>Admin Dashboard - Atlanta Systems</title>
+    
+    <meta name="csrf-token" content="d3dcd801e28afe4ed6728eda54ba8f55">
+    <meta name="site-base" content="http://localhost/atlanta_wiki_ci4">
+
+    <!-- Preload sidebar state to prevent layout flash on desktop -->
+    <script>
+        (function() {
+            if (window.innerWidth >= 992 && localStorage.getItem('admin_sidebar_collapsed') === 'true') {
+                document.documentElement.classList.add('preload-admin-collapsed');
+            }
+        })();
+    </script>
+    <style>
+        .preload-admin-collapsed body.admin-body .admin-sidebar { width: 72px !important; }
+        .preload-admin-collapsed body.admin-body .admin-main-wrapper { margin-left: 72px !important; }
+        .preload-admin-collapsed body.admin-body .admin-header { left: 72px !important; }
+        .preload-admin-collapsed body.admin-body .admin-brand-text,
+        .preload-admin-collapsed body.admin-body .admin-brand-badge,
+        .preload-admin-collapsed body.admin-body .admin-menu-header,
+        .preload-admin-collapsed body.admin-body .admin-nav-text,
+        .preload-admin-collapsed body.admin-body .admin-nav-badge,
+        .preload-admin-collapsed body.admin-body .admin-footer-text { display: none !important; }
+        .preload-admin-collapsed body.admin-body .admin-sidebar-brand { justify-content: center !important; padding: 0 !important; }
+        .preload-admin-collapsed body.admin-body .admin-nav-item { justify-content: center !important; padding: 0.65rem 0 !important; }
+    </style>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 & Admin Dashboard CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="http://localhost/atlanta_wiki_ci4/assets/css/admin_dashboard.css?v=1793949420" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- ======================================================== -->
+    <!-- LEFT SIDEBAR                                             -->
+    <!-- ======================================================== -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <!-- Brand Header -->
+        <a href="http://localhost/atlanta_wiki_ci4/admin/dashboard" class="admin-sidebar-brand">
+            <div class="admin-brand-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+            </div>
+            <span class="admin-brand-text">Atlanta Wiki</span>
+            <span class="admin-brand-badge">Admin</span>
+        </a>
+
+        <!-- Sidebar Navigation Menu -->
+        <nav class="admin-sidebar-menu">
+            <!-- MAIN -->
+            <div class="admin-menu-header">Main</div>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/dashboard" class="admin-nav-item active">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </span>
+                <span class="admin-nav-text">Dashboard</span>
+            </a>
+
+            <!-- CONTENT MANAGEMENT -->
+            <div class="admin-menu-header">Content Management</div>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=products" class="admin-nav-item ">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </span>
+                <span class="admin-nav-text">Products</span>
+            </a>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=content" class="admin-nav-item ">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </span>
+                <span class="admin-nav-text">Wiki Content</span>
+            </a>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=documents" class="admin-nav-item ">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                </span>
+                <span class="admin-nav-text">Documents</span>
+            </a>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=categories" class="admin-nav-item ">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </span>
+                <span class="admin-nav-text">Categories & Subcategories</span>
+            </a>
+
+            <!-- USER MANAGEMENT -->
+            <div class="admin-menu-header">User Management</div>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/users?tab=pending" class="admin-nav-item ">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </span>
+                <span class="admin-nav-text">User Approvals</span>
+                            </a>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/users?tab=all" class="admin-nav-item ">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </span>
+                <span class="admin-nav-text">All Users</span>
+            </a>
+
+            <!-- PORTAL MANAGEMENT -->
+            <div class="admin-menu-header">Portal Management</div>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/dashboard#recent-activity" class="admin-nav-item">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </span>
+                <span class="admin-nav-text">Activity Logs</span>
+            </a>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=releasenotes" class="admin-nav-item ">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+                </span>
+                <span class="admin-nav-text">Announcements & Release Notes</span>
+            </a>
+            <a href="http://localhost/atlanta_wiki_ci4/admin/documentation" class="admin-nav-item">
+                <span class="admin-nav-icon">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </span>
+                <span class="admin-nav-text">Settings & Hub</span>
+            </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="admin-sidebar-footer">
+            <a href="http://localhost/atlanta_wiki_ci4/" target="_blank" class="admin-nav-item text-secondary py-1 px-2" style="font-size: 0.8rem;">
+                <span class="admin-nav-icon">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </span>
+                <span class="admin-footer-text">Live Wiki Portal</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- ======================================================== -->
+    <!-- TOP HEADER                                               -->
+    <!-- ======================================================== -->
+    <header class="admin-header">
+        <div class="admin-header-left">
+            <button type="button" class="admin-sidebar-toggle-btn" id="adminSidebarToggle" title="Toggle Sidebar" aria-label="Toggle Navigation">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            <div>
+                <h1 class="admin-header-title">Admin Dashboard</h1>
+                <p class="admin-header-subtitle">Welcome back, admin</p>
+            </div>
+        </div>
+
+        <div class="admin-header-right">
+            <!-- Link to live portal -->
+            <a href="http://localhost/atlanta_wiki_ci4/" target="_blank" class="btn btn-sm btn-light border rounded-pill d-none d-md-inline-flex align-items-center gap-1 py-1 px-3" style="font-size: 0.8rem;">
+                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <span>Live Portal</span>
+            </a>
+
+            <!-- Notification Bell Icon -->
+            <a href="http://localhost/atlanta_wiki_ci4/admin/users?tab=pending" class="admin-header-action-btn" title="Pending Notifications" aria-label="Notifications">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                </svg>
+                            </a>
+
+            <!-- Profile Dropdown -->
+            <div class="dropdown">
+                <button class="admin-profile-pill" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="adminProfileDropdown">
+                    <div class="admin-avatar">
+                        A                    </div>
+                    <div class="admin-profile-meta">
+                        <div class="admin-profile-name">admin</div>
+                        <div class="admin-profile-role">Super Admin</div>
+                    </div>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-muted ms-1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 p-2" style="min-width: 220px;" aria-labelledby="adminProfileDropdown">
+                    <li class="px-3 py-2 border-bottom mb-1">
+                        <div class="fw-bold text-dark small">admin</div>
+                        <div class="smaller text-muted text-uppercase" style="font-size: 0.68rem; letter-spacing: 0.05em;">SUPER ADMIN</div>
+                    </li>
+                    <li>
+                        <a class="dropdown-item py-2 small rounded-2 d-flex align-items-center gap-2" href="http://localhost/atlanta_wiki_ci4/admin/documentation">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            <span>Documentation Hub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item py-2 small rounded-2 d-flex align-items-center gap-2" href="http://localhost/atlanta_wiki_ci4/admin/users">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            <span>Partner Registrations</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item py-2 small rounded-2 d-flex align-items-center gap-2" href="http://localhost/atlanta_wiki_ci4/" target="_blank">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            <span>Live Portal</span>
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider my-1"></li>
+                    <li>
+                        <form method="post" action="http://localhost/atlanta_wiki_ci4/admin/logout" class="m-0 p-0">
+                            <input type="hidden" name="csrf_test_name" value="d3dcd801e28afe4ed6728eda54ba8f55">                            <button type="submit" class="dropdown-item py-2 small rounded-2 text-danger d-flex align-items-center gap-2">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                                <span>Sign Out</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================== -->
+    <!-- MAIN WORKSPACE                                           -->
+    <!-- ======================================================== -->
+    <main class="admin-main-wrapper" id="adminMain">
+        <div class="admin-container">
+            
+            
+            
+<!-- ======================================================== -->
+<!-- 1. OVERVIEW METRICS (4 CARDS)                             -->
+<!-- ======================================================== -->
+<div class="row g-3 mb-4">
+    <!-- Total Products -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=products" class="admin-metric-card metric-blue">
+            <div class="admin-metric-content">
+                <span class="admin-metric-label">Total Products</span>
+                <span class="admin-metric-value">73</span>
+                <span class="admin-metric-desc">Hardware catalog models</span>
+            </div>
+            <div class="admin-metric-icon-wrap">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                </svg>
+            </div>
+        </a>
+    </div>
+
+    <!-- Total Users -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="http://localhost/atlanta_wiki_ci4/admin/users?tab=all" class="admin-metric-card metric-indigo">
+            <div class="admin-metric-content">
+                <span class="admin-metric-label">Total Users</span>
+                <span class="admin-metric-value">19</span>
+                <span class="admin-metric-desc">Registered partner accounts</span>
+            </div>
+            <div class="admin-metric-icon-wrap">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+            </div>
+        </a>
+    </div>
+
+    <!-- Pending Approvals -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="http://localhost/atlanta_wiki_ci4/admin/users?tab=pending" class="admin-metric-card metric-amber">
+            <div class="admin-metric-content">
+                <span class="admin-metric-label">Pending Approvals</span>
+                <span class="admin-metric-value" id="metricPendingApprovals">0</span>
+                <span class="admin-metric-desc">All accounts up to date</span>
+            </div>
+            <div class="admin-metric-icon-wrap">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+        </a>
+    </div>
+
+    <!-- Total Documents -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=documents" class="admin-metric-card metric-emerald">
+            <div class="admin-metric-content">
+                <span class="admin-metric-label">Total Documents</span>
+                <span class="admin-metric-value">18</span>
+                <span class="admin-metric-desc">Manuals, datasheets & firmware</span>
+            </div>
+            <div class="admin-metric-icon-wrap">
+                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- 2. MAIN DASHBOARD CONTENT GRID                           -->
+<!-- ======================================================== -->
+<div class="row g-4">
+    <!-- LEFT COLUMN (PENDING APPROVALS & RECENT ACTIVITY) -->
+    <div class="col-12 col-xl-7">
+        
+        <!-- PENDING USER APPROVALS -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <div class="d-flex align-items-center gap-2">
+                    <h2 class="admin-card-title">
+                        <svg width="20" height="20" fill="none" stroke="#D97706" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span>Pending User Approvals</span>
+                    </h2>
+                    <span class="badge bg-light text-muted border" id="badgePendingCount">
+                        0 Pending
+                    </span>
+                </div>
+                <a href="http://localhost/atlanta_wiki_ci4/admin/users?tab=pending" class="small text-primary text-decoration-none fw-semibold d-inline-flex align-items-center gap-1">
+                    <span>View All Requests</span>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+
+            <div class="table-responsive-mobile">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>User / Partner</th>
+                            <th>Email Address</th>
+                            <th>Registered On</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingApprovalsTbody">
+                                                    <tr id="pendingEmptyRow">
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="d-flex flex-column align-items-center justify-content-center">
+                                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mb-3" style="width: 52px; height: 52px;">
+                                            <svg width="24" height="24" fill="none" stroke="#10B981" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        </div>
+                                        <div class="fw-semibold text-dark mb-1">All Caught Up!</div>
+                                        <p class="text-muted small mb-0">There are currently no partner registrations awaiting approval.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RECENT ACTIVITY STREAM -->
+        <div class="admin-card" id="recent-activity">
+            <div class="admin-card-header">
+                <div class="d-flex align-items-center gap-2">
+                    <h2 class="admin-card-title">
+                        <svg width="20" height="20" fill="none" stroke="#1E60FF" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Recent Activity</span>
+                    </h2>
+                    <span class="badge bg-light text-muted border">Latest 5</span>
+                </div>
+            </div>
+            <div class="admin-card-body p-0">
+                                    <div class="activity-stream px-3 py-2">
+                                                    <div class="activity-item">
+                                <div class="activity-icon-wrap activity-icon-document">
+                                                                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                                    </div>
+                                <div class="activity-body">
+                                    <div class="activity-title">
+                                        <span>Document Added: L-400 Basic User Manual</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle" style="font-size: 0.68rem;">User Manual</span>
+                                        <span class="activity-time">06 Nov 2026, 08:17 AM</span>
+                                    </div>
+                                    <div class="activity-desc">Associated with L-400 as User Manual.</div>
+                                </div>
+                            </div>
+                                                    <div class="activity-item">
+                                <div class="activity-icon-wrap activity-icon-document">
+                                                                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                                    </div>
+                                <div class="activity-body">
+                                    <div class="activity-title">
+                                        <span>Document Added: L-400 Advance User Manual</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle" style="font-size: 0.68rem;">User Manual</span>
+                                        <span class="activity-time">06 Nov 2026, 08:17 AM</span>
+                                    </div>
+                                    <div class="activity-desc">Associated with L-400 as User Manual.</div>
+                                </div>
+                            </div>
+                                                    <div class="activity-item">
+                                <div class="activity-icon-wrap activity-icon-document">
+                                                                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                                    </div>
+                                <div class="activity-body">
+                                    <div class="activity-title">
+                                        <span>Document Added: ATL-50M GPS Technical User Manual</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle" style="font-size: 0.68rem;">User Manual</span>
+                                        <span class="activity-time">06 Nov 2026, 08:17 AM</span>
+                                    </div>
+                                    <div class="activity-desc">Associated with ATL-50M GPS as User Manual.</div>
+                                </div>
+                            </div>
+                                                    <div class="activity-item">
+                                <div class="activity-icon-wrap activity-icon-document">
+                                                                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                                    </div>
+                                <div class="activity-body">
+                                    <div class="activity-title">
+                                        <span>Document Added: ATL-10M GPS Technical User Manual</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle" style="font-size: 0.68rem;">User Manual</span>
+                                        <span class="activity-time">06 Nov 2026, 08:17 AM</span>
+                                    </div>
+                                    <div class="activity-desc">Associated with ATL-10M GPS as User Manual.</div>
+                                </div>
+                            </div>
+                                                    <div class="activity-item">
+                                <div class="activity-icon-wrap activity-icon-document">
+                                                                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                                                    </div>
+                                <div class="activity-body">
+                                    <div class="activity-title">
+                                        <span>Document Added: PT-100 Technical User Manual</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle" style="font-size: 0.68rem;">User Manual</span>
+                                        <span class="activity-time">06 Nov 2026, 08:17 AM</span>
+                                    </div>
+                                    <div class="activity-desc">Associated with PT-100 as User Manual.</div>
+                                </div>
+                            </div>
+                                            </div>
+                            </div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN (QUICK ACTIONS & PRODUCT/WIKI STATUS) -->
+    <div class="col-12 col-xl-5">
+        
+        <!-- QUICK ACTIONS -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2 class="admin-card-title">
+                    <svg width="20" height="20" fill="none" stroke="#1E60FF" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span>Quick Actions</span>
+                </h2>
+                <span class="small text-muted">Management Shortcuts</span>
+            </div>
+            <div class="admin-card-body">
+                <div class="row g-2 g-md-3">
+                    <!-- Add Product -->
+                    <div class="col-12 col-sm-6">
+                        <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=products&action=new" class="quick-action-card">
+                            <div class="qa-icon-wrap qa-blue">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                            </div>
+                            <div class="qa-content">
+                                <div class="qa-label">Add Product</div>
+                                <div class="qa-hint">Create a product entry</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Add Wiki Content -->
+                    <div class="col-12 col-sm-6">
+                        <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=content&action=new" class="quick-action-card">
+                            <div class="qa-icon-wrap qa-purple">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </div>
+                            <div class="qa-content">
+                                <div class="qa-label">Add Wiki Content</div>
+                                <div class="qa-hint">Create or update Wiki content</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Upload Document -->
+                    <div class="col-12 col-sm-6">
+                        <a href="http://localhost/atlanta_wiki_ci4/admin/documentation?tab=documents&action=upload" class="quick-action-card">
+                            <div class="qa-icon-wrap qa-emerald">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                </svg>
+                            </div>
+                            <div class="qa-content">
+                                <div class="qa-label">Upload Document</div>
+                                <div class="qa-hint">Upload product files</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Manage Users -->
+                    <div class="col-12 col-sm-6">
+                        <a href="http://localhost/atlanta_wiki_ci4/admin/users" class="quick-action-card">
+                            <div class="qa-icon-wrap qa-cyan">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </div>
+                            <div class="qa-content">
+                                <div class="qa-label">Manage Users</div>
+                                <div class="qa-hint">View and manage users</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT & WIKI STATUS -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2 class="admin-card-title">
+                    <svg width="20" height="20" fill="none" stroke="#10B981" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>Product & Wiki Status</span>
+                </h2>
+                <span class="badge bg-light text-muted border">Live Sync</span>
+            </div>
+            <div class="admin-card-body p-3">
+                <!-- Products Progress -->
+                <div class="status-indicator-row mb-3">
+                    <div class="status-label-group">
+                        <span class="text-dark">Published Products</span>
+                        <span class="text-primary font-monospace">18 / 73 (25%)</span>
+                    </div>
+                    <div class="status-progress-track">
+                        <div class="status-progress-fill-primary" style="width: 25%;"></div>
+                        <div class="status-progress-fill-slate" style="width: 75%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1 small text-muted" style="font-size: 0.76rem;">
+                        <span><span class="d-inline-block rounded-circle bg-primary me-1" style="width: 7px; height: 7px;"></span> Live (18)</span>
+                        <span><span class="d-inline-block rounded-circle bg-secondary me-1" style="width: 7px; height: 7px;"></span> Unpublished / Draft (55)</span>
+                    </div>
+                </div>
+
+                <hr class="my-2 text-muted opacity-25">
+
+                <!-- Wiki Articles Progress -->
+                <div class="status-indicator-row mb-0">
+                    <div class="status-label-group">
+                        <span class="text-dark">Wiki Articles</span>
+                        <span class="text-success font-monospace">174 / 175 (99%)</span>
+                    </div>
+                    <div class="status-progress-track">
+                        <div class="status-progress-fill-primary bg-success" style="width: 99%;"></div>
+                        <div class="status-progress-fill-slate" style="width: 1%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1 small text-muted" style="font-size: 0.76rem;">
+                        <span><span class="d-inline-block rounded-circle bg-success me-1" style="width: 7px; height: 7px;"></span> Published (174)</span>
+                        <span><span class="d-inline-block rounded-circle bg-secondary me-1" style="width: 7px; height: 7px;"></span> Draft / Inactive (1)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="http://localhost/atlanta_wiki_ci4/assets/js/admin_dashboard.js?v=1793948472"></script>
+</body>
+</html>
+
+<!-- DEBUG-VIEW ENDED 1 APPPATH\Views\layouts\admin.php -->
+
+<!-- DEBUG-VIEW ENDED 2 APPPATH\Views\admin\dashboard.php -->

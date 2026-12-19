@@ -1,0 +1,297 @@
+/**
+ * Atlanta Systems Wiki Portal - Categories & Subcategories Management Styles
+ * Design: Navy (#0B192C), Blue (#1E60FF), Light (#F8FAFC)
+ */
+
+.categories-management-wrapper {
+    background-color: #f8fafc;
+    min-height: calc(100vh - 70px);
+}
+
+/* Metric Cards */
+.admin-metric-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+}
+.admin-metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+.admin-metric-content {
+    display: flex;
+    flex-direction: column;
+}
+.admin-metric-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    margin-bottom: 0.35rem;
+}
+.admin-metric-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0b192c;
+    line-height: 1.2;
+}
+.admin-metric-desc {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
+}
+.admin-metric-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Metric Color Accents */
+.metric-blue .admin-metric-icon-wrap {
+    background: rgba(30, 96, 255, 0.1);
+    color: #1e60ff;
+}
+.metric-emerald .admin-metric-icon-wrap {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+.metric-amber .admin-metric-icon-wrap {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+.metric-indigo .admin-metric-icon-wrap {
+    background: rgba(99, 102, 241, 0.1);
+    color: #6366f1;
+}
+
+/* Tab Navigation Pills */
+.nav-pills-custom {
+    background: #ffffff;
+    padding: 0.35rem;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    display: inline-flex;
+    gap: 0.25rem;
+}
+.nav-pills-custom .nav-link {
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.45rem 1.15rem;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: none;
+    background: transparent;
+}
+.nav-pills-custom .nav-link:hover {
+    color: #0b192c;
+    background: #f1f5f9;
+}
+.nav-pills-custom .nav-link.active {
+    background: #1e60ff;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(30, 96, 255, 0.25);
+}
+.nav-pills-custom .nav-link.active .badge {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* Tables */
+.categories-table,
+.subcategories-table {
+    width: 100%;
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+.categories-table th,
+.subcategories-table th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1rem;
+    white-space: nowrap;
+}
+.categories-table td,
+.subcategories-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.85rem;
+    color: #1e293b;
+    vertical-align: middle;
+}
+.categories-table tbody tr:hover,
+.subcategories-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 0.35em 0.7em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+.badge-status:hover {
+    opacity: 0.85;
+}
+.badge-status-active {
+    background: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.badge-status-inactive {
+    background: rgba(148, 163, 184, 0.12);
+    color: #64748b;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.badge-status-active .badge-dot {
+    background-color: #10b981;
+}
+.badge-status-inactive .badge-dot {
+    background-color: #94a3b8;
+}
+
+/* Count Pills */
+.count-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.count-pill:hover {
+    background: rgba(30, 96, 255, 0.1);
+    color: #1e60ff;
+    border-color: rgba(30, 96, 255, 0.3);
+}
+.count-pill-active {
+    background: rgba(30, 96, 255, 0.1);
+    color: #1e60ff;
+    border-color: rgba(30, 96, 255, 0.25);
+}
+
+/* Action Buttons */
+.btn-action {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #64748b;
+    transition: all 0.15s ease;
+}
+.btn-action:hover {
+    color: #0b192c;
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+.btn-action-primary:hover {
+    color: #1e60ff;
+    border-color: rgba(30, 96, 255, 0.3);
+    background: rgba(30, 96, 255, 0.08);
+}
+.btn-action-danger:hover {
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.3);
+    background: rgba(239, 68, 68, 0.08);
+}
+
+/* Search and Filters Toolbar */
+.toolbar-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+.search-input-wrap {
+    position: relative;
+}
+.search-input-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+.search-input {
+    padding-left: 2.25rem !important;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.85rem;
+}
+.search-input:focus {
+    border-color: #1e60ff;
+    box-shadow: 0 0 0 3px rgba(30, 96, 255, 0.12);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    .categories-table,
+    .subcategories-table {
+        min-width: 780px;
+    }
+}
+@media (max-width: 767.98px) {
+    .admin-metric-value {
+        font-size: 1.5rem;
+    }
+    .toolbar-card {
+        padding: 0.85rem;
+    }
+    .nav-pills-custom {
+        width: 100%;
+        display: flex;
+    }
+    .nav-pills-custom .nav-link {
+        flex: 1;
+        justify-content: center;
+        padding: 0.45rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+

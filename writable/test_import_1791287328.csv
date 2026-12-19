@@ -1,0 +1,4 @@
+product,category,subcategory,content_title,content_slug,short_description,content,sort_order,status
+E-101,Technical Manual,Test Subcat,Bulk Article 1,bulk-art-1,Short desc,Test content text,1,1
+NonExistentProduct999,Technical Manual,Test Subcat,Bulk Article 2,bulk-art-2,Short desc,Test content text,2,1
+E-101,Setup,Pin Configuration,Pin Configuration,pin-configuration,Duplicate,Some content,3,1
