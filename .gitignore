@@ -161,3 +161,9 @@ _modules/*
 # Temporary files
 *.log
 *.tmp
+
+
+# Include data folder
+!/data/
+!/data/**/
+!/data/**/*.sql
